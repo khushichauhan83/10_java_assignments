@@ -1,0 +1,48 @@
+create database ass3_10;
+
+use ass3_10;
+
+------------question 1 table -------------
+
+CREATE TABLE currency_rate (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    from_currency VARCHAR(10) NOT NULL,
+    to_currency VARCHAR(10) NOT NULL,
+    rate DOUBLE NOT NULL
+);
+
+
+------------question 2 table -------------
+
+
+CREATE TABLE page_visits (
+        id INT PRIMARY KEY AUTO_INCREMENT,
+        ip_address VARCHAR(50),
+        visit_count INT
+     );
+     
+------------question 3 table -------------  
+
+
+CREATE TABLE CategoryMaster (
+    category_id INT PRIMARY KEY AUTO_INCREMENT,
+    category_name VARCHAR(100)
+);
+
+CREATE TABLE ProductMaster (
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100),
+    price DOUBLE,
+    stock INT,
+    category_id INT,
+    FOREIGN KEY (category_id) REFERENCES CategoryMaster(category_id)
+);
+
+
+------------question 4 table ------------- 
+
+CREATE TABLE BookMaster(
+book_id INT PRIMARY KEY AUTO_INCREMENT,
+book_name VARCHAR(100),
+price DOUBLE
+);
